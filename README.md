@@ -1,7 +1,5 @@
 # Test Drive II: The Duel for Windows
 
-<a href="https://recomplauncher.com/game/td2"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
-
 A native Windows version of Accolade and Distinctive Software's *Test Drive II: The Duel* (1989). It plays the original DOS game from your own copy of its files, in four graphics modes you can switch between at any moment, even in the middle of a race: **EGA**, **CGA**, **Hercules**, and **Amiga**. With the Amiga version's files it also plays the Amiga music and sound, and adds the Amiga-only **Northern Germany Challenge** scenery.
 
 It is not an emulator. The game code is a C reimplementation of the original executable, built on [Kylofon's Test Drive II SDL3 port](https://github.com/kylofon/test-drive-2-sdl3). It comes as one portable `TD2.exe` of about 4 MB with no DLLs to install.
@@ -175,3 +173,5 @@ This project's code, tools, tests and documentation were written largely by AI c
 ## No warranty, no liability
 
 This software is provided "as is", without warranty of any kind, express or implied, including fitness for a particular purpose. The authors and contributors accept no liability for any damage, data loss or other harm that arises from using it. You are responsible for owning a legitimate copy of the original game and for complying with the laws that apply to you. This is an unofficial fan project. It is not affiliated with or endorsed by Accolade, Distinctive Software, Electronic Arts, Atari, Amiga Inc., Ferrari, Porsche or any other rights holder. All trademarks belong to their owners.
+
+<a href="https://recomplauncher.com/game/td2"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
