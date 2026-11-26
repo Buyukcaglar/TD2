@@ -13,6 +13,10 @@ Start with `docs/HANDOVER.md` (current state, salvage inventory, plan) and `docs
 - The codebase is the Kylofon TD2EGA SDL3 port, MIT-licensed, vendored with its LICENSE and provenance.
 - `src/recovered/` is reference material only; do not extend it.
 
+**Releases**
+- Every release zip carries `recomplauncher.json` at its top.
+- Keep `recomplauncher.json` and `launcher/` in step with the command line, the settings and the program's name (`docs/HANDOVER.md`, "Launcher support").
+
 **Evidence**
 - No versioned evidence files (`-vN.json`), receipts, custody audits or "consumed" scripts. Overwrite outputs.
 - Keep results in a few readable docs.

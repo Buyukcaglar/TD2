@@ -1,5 +1,7 @@
 # Test Drive II: The Duel for Windows
 
+<a href="https://recomplauncher.com/game/td2"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 A native Windows version of Accolade and Distinctive Software's *Test Drive II: The Duel* (1989). It plays the original DOS game from your own copy of its files, in four graphics modes you can switch between at any moment, even in the middle of a race: **EGA**, **CGA**, **Hercules**, and **Amiga**. With the Amiga version's files it also plays the Amiga music and sound, and adds the Amiga-only **Northern Germany Challenge** scenery.
 
 It is not an emulator. The game code is a C reimplementation of the original executable, built on [Kylofon's Test Drive II SDL3 port](https://github.com/kylofon/test-drive-2-sdl3). It comes as one portable `TD2.exe` of about 4 MB with no DLLs to install.
@@ -79,6 +81,19 @@ If Windows says "Windows protected your PC", click **More info**, then **Run any
 ### Where it keeps things
 
 The app never writes to your game folder. Settings (`settings.ini`), high scores and your last car and scenery choice go to a `Profile` folder next to `TD2.exe`, so the whole folder can move to a USB stick. If that folder cannot be written, they go to `%APPDATA%\TestDrive2`.
+
+### Playing through a launcher
+
+Two launchers can install and start the program for you. Neither of them contains or downloads the game: you still need your own copy of the DOS *Test Drive II*.
+
+- **[RecompLauncher](https://recomplauncher.com/game/td2).** Install the project there, pick your game folder once, and press Play. The folder is the one that holds `TD2EGA.EXE`, `CARS.DAT` and `SCENES.DAT`. That launcher does not take archives, so unpack an archived game first, or start `TD2.exe` yourself, which does take them. The graphics the game starts with (CGA or Hercules) and the window size are settings on the game's page there. High scores and settings are in the `Profile` folder next to the program, and the page has a button that opens it.
+- **[sp00nznet's recomp-launcher](https://github.com/sp00nznet/recomp-launcher).** From the next tagged version on, the release carries `TD2-Installer-windows-x64.exe`. It asks for your game folder, downloads the newest release of this project and shows a Play button. Until then, this command in a copy of this repository does the same by hand, and leaves `Test Drive II (recomp).cmd`, which starts the game:
+
+  ```
+  powershell -NoProfile -ExecutionPolicy Bypass -File launcher\setup.ps1 -Game "<your game folder>"
+  ```
+
+Both start `TD2.exe --game-dir <your game folder>`. Started that way, the program reads the game from that folder only: expansions added with **Game files…** are not used, so car and scenery disks count only when their files are in that same folder and listed in its `CARS.DAT` and `SCENES.DAT`. The Amiga game files you chose in the menu are still used.
 
 ## What this project adds
 

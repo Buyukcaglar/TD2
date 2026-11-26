@@ -85,6 +85,38 @@ M0 "Adopt" is done except the user's play test. M1 "Verify EGA" is done apart fr
   - **Decompiling**: `tools/amiga/ghidra.ps1` writes all of `duel` to `runs/amiga-ghidra/duel.c` (A4 small data and the jump stubs set up).
 - **Adding a function to the harness** takes three steps: add an adapter in `tools/diffharness/adapters.c`, add a `Spec` with an input generator in `tools/diffharness/cases.py`, and rebuild.
 - **Published (25 October 2026).** The repository is public at https://github.com/Buyukcaglar/TD2, with the whole history. `README.md` is now the project's own page (screenshots, quick start, what the project adds, credits, the AI-assistance and no-liability notes); the earlier recovery-era README is in the git history. The screenshots in `docs/screenshots` are whole windows (title bar included) of four scenes, the Accolade logo, the intro's Ferrari, the main menu and a race, in EGA, CGA, Hercules and Amiga. `python tools/screenshots.py` takes them: each run is the snapshot tool's race script on the virtual clock, stopped by `TD2_HOLD_SECONDS` at the scene's game time (2, 7, 42.5 and 57 s; the Amiga intro's 4 and 14.4 s), and captured with `PrintWindow`. The release `v1.0` (latest; `v0.1.0` before it) carries `TD2.exe` and a zip with the licences. The project is MIT (`LICENSE`, Onur BUYUKCAGLAR, with the Kylofon notice). The About box is laid out as the user's Civ64 one (`app_ui_about` in `app_ui_win32.c`): icon, "Windows version by Onur BUYUKCAGLAR", "with Anthropic Claude AI assistance", the repository link, and the licence in a scrolling field; the version (1.0) is in `app_menu.c` and `td2port.rc`.
+- **Launcher support (26 November 2026).** Two launchers can install and start the project. No source code changed for this: the program already took the game folder as `--game-dir`. Neither launcher contains or downloads the game.
+  - **RecompLauncher** (https://github.com/elripalda/RecompLauncher; this project's page is https://recomplauncher.com/game/td2, and the README's badge links to it). It installs the release zip from GitHub and reads `recomplauncher.json` from the top of that zip, next to `TD2.exe`. The file in the repository's root says:
+    - the player picks the DOS game's folder, and `TD2EGA.EXE` proves it (a folder only: that launcher refuses archives);
+    - Play starts `TD2.exe --game-dir <that folder>`;
+    - two settings, both as command-line options: Graphics (`--cga` or `--hercules`) and Window size (`--scale` 1 to 4);
+    - the saves are `Profile\` beside the program (`settings.ini`, `select.dat`, `*hisc.dat`);
+    - exit code 1 is a failed start and 2 an unknown option, as `main.c` returns them.
+
+    The guide is https://github.com/elripalda/RecompLauncher/blob/main/docs/DEVELOPERS.md and the schema https://recomplauncher.com/schema/recomplauncher.json.
+  - **sp00nznet's recomp-launcher** (https://github.com/sp00nznet/recomp-launcher). It builds one installer per game from `launcher/launcher.json`. The installer finds or asks for the player's game folder, downloads the repository, runs the setup the file names, and shows a Play button for the `* (recomp).cmd` file that the setup leaves in the repository's root. The setup is `launcher/setup.ps1` (Windows only, ASCII with CRLF line ends). It compiles nothing:
+    - it checks the game folder for `TD2EGA.EXE`, `CARS.DAT` and `SCENES.DAT`;
+    - it downloads the newest release's `TD2-*-win64.zip` and checks it against GitHub's SHA-256;
+    - it unpacks the zip into `play\` and writes `Test Drive II (recomp).cmd`, which starts `play\TD2.exe --game-dir <folder>`.
+
+    By hand it is `powershell -NoProfile -ExecutionPolicy Bypass -File launcher\setup.ps1 -Game "<folder>"`. The project is not in sp00nznet's own `catalog.json`; that would be a pull request to his repository and was not asked for.
+  - **The installer workflow.** `.github/workflows/installer.yml` calls sp00nznet's reusable workflow, pinned to commit `005639c34bc2fc3096219fce2bd0a5ea13f8ac5b` (the same commit is its `launcher-ref`). A push to `main` that changes `launcher/**` or the workflow builds the installer as a workflow artifact. A pushed `v*` tag also attaches `TD2-Installer-windows-x64.exe` and `SHA256SUMS.txt` to that tag's release, and creates the release with generated notes if it does not exist yet. So for a new version, either create the GitHub release first, or expect to edit the notes afterwards.
+  - **Every release zip carries `recomplauncher.json`.** A copy that is only in the repository does nothing for players. There is no packaging script; the zip is put together by hand in the git-ignored `dist\TD2-v<version>-win64\`:
+    - `TD2.exe`, `README.txt`, `LICENSE.txt` and `licenses\*`, plus `recomplauncher.json` copied from the repository's root;
+    - all at the top of the zip, with no folder around them;
+    - `README.txt` and `licenses\*` have no source in the repository, so they come from the previous version's folder in `dist\` (`README.txt` names the version in its first line);
+    - the zip's name keeps `win64`: RecompLauncher picks the file for the system by that word, and `setup.ps1` looks for `TD2-*-win64.zip`.
+
+    The release also attaches a bare `TD2.exe`. It has no `recomplauncher.json` beside it; RecompLauncher installs the zip.
+  - **What to keep in step.** `recomplauncher.json` changes in the same release as any of these: a command-line option it uses (`--game-dir`, `--cga`, `--hercules`, `--scale`), the files in the profile folder or that folder's place, the exit codes, and the program's file name. A renamed zip or program also means editing `$Asset` or `$Program` in `launcher/setup.ps1`. A new setting that a launcher should offer needs a command-line option, since the launcher's settings here are all options.
+  - **Known limit: a launcher start uses one game folder.** With `--game-dir`, `app_data_init` (`app/app_data.c`) adds only that folder and does not read the settings' `game` and `expansion` entries; if the folder lacks the base game, `main.c` shows the error and returns 1 instead of asking, and saves no `game`. So:
+    - expansions added with Game files… are still written as `expansion` entries, but a start with `--game-dir` does not use them, and the restart that window offers keeps the same command line;
+    - car and scenery disks count only when their files are in the picked folder and listed in its `CARS.DAT` and `SCENES.DAT`;
+    - the `amiga` setting is read whatever the command line (`apply_settings` in `main.c` calls `app_amiga_open(NULL)`), so the Amiga graphics and sound chosen in the menu do apply;
+    - the Northern Germany scenery needs the DOS California and European Challenges, which such a start finds only in the picked folder.
+
+    Having RecompLauncher write the `game` key of `settings.ini` instead was not possible. `settings_load` cuts each line at `=` and trims nothing around it, and the launcher writes `key = value` into a new file, so the key would be read as `game` with a space after it and never found. Lifting the limit is a change to the program (reading the saved `expansion` entries with `--game-dir`, say) and belongs to a later version.
+  - **What was done to v1.0 on 26 November 2026.** `TD2-v1.0-win64.zip` was replaced in place on the same tag, with the same files plus `recomplauncher.json`: no new version and no rebuild. It is now 1,825,245 bytes, SHA-256 `6e9e3e7e959e41f375ea343e7110d7599192447eac44662221c6666ed598f03e`. The archive was written again entry by entry, because its original layout could not be appended to, so it is slightly smaller; `TD2.exe` inside is byte-identical.
 
 ### Next steps (in order)
 
