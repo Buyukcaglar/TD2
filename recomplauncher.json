@@ -1,0 +1,124 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Test Drive II: The Duel for Windows",
+  "repo": "Buyukcaglar/TD2",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your folder of the DOS game Test Drive II: The Duel: the folder that holds TD2EGA.EXE, CARS.DAT and SCENES.DAT.",
+      "formats": [
+        {
+          "type": "folder"
+        }
+      ],
+      "check": {
+        "file": "TD2EGA.EXE"
+      }
+    }
+  ],
+  "start": {
+    "program": [
+      "TD2.exe"
+    ],
+    "args": [
+      "--game-dir",
+      "{input:game}"
+    ]
+  },
+  "saves": [
+    "{install}/Profile/settings.ini",
+    "{install}/Profile/select.dat",
+    "{install}/Profile/*hisc.dat"
+  ],
+  "folders": {
+    "saves": [
+      {
+        "path": "{install}/Profile"
+      }
+    ]
+  },
+  "settings": [
+    {
+      "id": "graphics",
+      "label": "Graphics",
+      "in": "args",
+      "help": "Which of the game's own graphics it starts with. You can switch in its menu while you play.",
+      "choices": [
+        {
+          "label": "Game's option",
+          "args": []
+        },
+        {
+          "label": "CGA",
+          "args": [
+            "--cga"
+          ]
+        },
+        {
+          "label": "Hercules",
+          "args": [
+            "--hercules"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scale",
+      "label": "Window size",
+      "in": "args",
+      "help": "How many times the game's own picture size the window is.",
+      "choices": [
+        {
+          "label": "Game's option",
+          "args": []
+        },
+        {
+          "label": "1x",
+          "args": [
+            "--scale",
+            "1"
+          ]
+        },
+        {
+          "label": "2x",
+          "args": [
+            "--scale",
+            "2"
+          ]
+        },
+        {
+          "label": "3x",
+          "args": [
+            "--scale",
+            "3"
+          ]
+        },
+        {
+          "label": "4x",
+          "args": [
+            "--scale",
+            "4"
+          ]
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "saves",
+      "label": "Profile",
+      "help": "Open the folder your high scores and settings are in.",
+      "open": "saves"
+    }
+  ],
+  "exit_codes": {
+    "1": "It couldn't start: the base game's files weren't found in your game folder. Pick your game folder again on the game's page.",
+    "2": "It couldn't start: one of the launch options isn't one it knows."
+  },
+  "system": {
+    "windows": {
+      "version": "10"
+    }
+  }
+}

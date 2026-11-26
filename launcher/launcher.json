@@ -1,0 +1,29 @@
+{
+  "title": "Test Drive II: The Duel for Windows",
+  "repo": "Buyukcaglar/TD2",
+  "accent": "#c0392b",
+  "note": {
+    "default": "Nothing is compiled: the setup downloads this project's newest Windows release from GitHub (about 2 MB) and points it at your copy. It takes under a minute and needs the folder of the DOS game (the one that holds TD2EGA.EXE). Windows only."
+  },
+  "game": {
+    "name": "Test Drive II: The Duel (DOS)",
+    "files": [
+      "TD2EGA.EXE",
+      "CARS.DAT",
+      "SCENES.DAT"
+    ]
+  },
+  "setup": {
+    "windows": [
+      "powershell",
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "launcher\\setup.ps1",
+      "-Game",
+      "{game}"
+    ]
+  },
+  "play": "* (recomp).cmd"
+}
