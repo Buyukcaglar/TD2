@@ -1,0 +1,66 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Test Drive II: The Duel",
+  "wikidata": "Q1442104",
+  "system": "PC (DOS)",
+  "type": "port",
+  "original": {
+    "revision": "DOS version, TD2EGA.EXE with CARS.DAT and SCENES.DAT; optional: the expansion disks and the Amiga version's files",
+    "sha1": "20015eccf47b881ac7978b41077c4aa66773e09d"
+  },
+  "project": "Test Drive II: The Duel for Windows",
+  "status": "released",
+  "targets": [
+    "Windows"
+  ],
+  "toolchain": [
+    "Kylofon's Test Drive II SDL3 port",
+    "SDL3"
+  ],
+  "approach": "C reimplementation of the original executable built on Kylofon's SDL3 port (from its v0.1.0), checked function by function against the original under the Unicorn CPU emulator",
+  "maintainers": [
+    {
+      "name": "Onur BUYUKCAGLAR",
+      "link": "https://github.com/Buyukcaglar"
+    }
+  ],
+  "links": [
+    {
+      "label": "Upstream port (Kylofon)",
+      "url": "https://github.com/kylofon/test-drive-2-sdl3"
+    },
+    {
+      "label": "PlayPorted",
+      "url": "https://playported.com/ports/2390-the-duel-test-drive-ii/"
+    },
+    {
+      "label": "RecompLauncher",
+      "url": "https://recomplauncher.com"
+    },
+    {
+      "label": "RecompStore developer page",
+      "url": "https://recompstore.com/dev/buyukcaglar"
+    }
+  ],
+  "launchers": [
+    {
+      "path": "recomplauncher.json",
+      "format": "RecompLauncher"
+    },
+    {
+      "path": "launcher/launcher.json",
+      "format": "sp00nznet recomp-launcher"
+    }
+  ],
+  "tags": [
+    "accolade",
+    "racing",
+    "dos",
+    "1989",
+    "ega",
+    "cga",
+    "hercules",
+    "amiga"
+  ],
+  "notes": "v1.0: one portable TD2.exe for Windows. EGA, CGA, Hercules and Amiga graphics switchable live, even mid-race; Amiga music and sound through an emulated Paula; the Supercars, Muscle Cars, California and European Challenge expansions, and the Northern Germany Challenge fan scenery. The sha1 is of the DOS TD2EGA.EXE the project was built against."
+}
